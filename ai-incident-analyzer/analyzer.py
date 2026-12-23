@@ -46,13 +46,18 @@ def analyze_log(log_text: str) -> str:
         model=MODEL,
         messages=messages,
         stream=False,
-        options={"temperature": 0.2},
+        options={"temperature": 0.2, 
+                 "num_ctx": 4096
+                 },
     )
+
+    print("Input tokens:", response.prompt_eval_count)
+    print("Generated tokens:", response.eval_count)
 
     return response.message.content or ""
 
 def main():
-    log_text = read_log("sample.log")
+    log_text = read_log("sample.log.long")
     print("Analyzing incident...\n")
 
     processed_log = preprocess_log(log_text, 1, 3)
@@ -62,7 +67,7 @@ def main():
     print(f"Preprocessed: {len(processed_log)} characters")
     print(f"Limited: {len(limited_log)} characters")
     
-    analysis = analyze_log(processed_log)
+    analysis = analyze_log(limited_log)
 
     print("\nAnalysis:")
     print(analysis)

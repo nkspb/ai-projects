@@ -1,6 +1,0 @@
-[INFO] Starting application
-[INFO] Loading configuration
-[INFO] Connecting to PostgreSQL
-[ERROR] Connection to postgres:5432 refused
-[ERROR] Database initialization failed
-[INFO] Application shutting down
