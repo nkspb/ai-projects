@@ -37,3 +37,27 @@ def preprocess_log(
     ]
 
     return "\n".join(selected_lines)
+
+def limit_log(log_text: str, max_chars: int = 3000) -> str:
+    """
+    Accomodate for the context window size. 
+    It guarantees a character limit (NOT token limit)
+    """
+    if len(log_text) <= max_chars:
+        return log_text
+
+    marker = "\n[... log truncated ...]\n"
+
+    if max_chars <= len(marker):
+        raise ValueError("Character budget is too small")
+
+    available = max_chars - len(marker)
+
+    # Allocating 1/3 of budget to beginning, 2/3 to end of log
+    head_size = available // 3
+    tail_size = available - head_size
+
+    head = log_text[:head_size]
+    tail = log_text[-tail_size:]
+
+    return head + marker + tail

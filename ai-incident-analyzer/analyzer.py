@@ -1,6 +1,6 @@
 from pathlib import Path
 from ollama import Client
-from log_processor import preprocess_log
+from log_processor import preprocess_log, limit_log
 
 MODEL = "qwen3:8b"
 
@@ -56,10 +56,12 @@ def main():
     print("Analyzing incident...\n")
 
     processed_log = preprocess_log(log_text, 1, 3)
+    limited_log = limit_log(processed_log)
 
-    print("Preprocessed log:")
-    print(processed_log)
-
+    print(f"Original: {len(log_text)} characters")
+    print(f"Preprocessed: {len(processed_log)} characters")
+    print(f"Limited: {len(limited_log)} characters")
+    
     analysis = analyze_log(processed_log)
 
     print("\nAnalysis:")
