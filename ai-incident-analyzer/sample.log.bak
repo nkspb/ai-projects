@@ -1,14 +1,6 @@
-[INFO] Starting deployment pipeline
-[INFO] Checking out repository
-[INFO] Checkout completed successfully
-[INFO] Building Docker image
-[INFO] Build completed successfully
-[INFO] Deploying application to Kubernetes
-[INFO] Executing kubectl apply -f deployment.yaml
-[ERROR] deployments.apps "web-app" is forbidden:
-User "system:serviceaccount:ci:jenkins" cannot patch
-resource "deployments" in API group "apps"
-in the namespace "production"
-[ERROR] Deployment failed
-[INFO] Pipeline finished
-Finished: FAILURE
+[INFO] Starting application
+[INFO] Loading configuration
+[INFO] Connecting to PostgreSQL
+[ERROR] Connection to postgres:5432 refused
+[ERROR] Database initialization failed
+[INFO] Application shutting down

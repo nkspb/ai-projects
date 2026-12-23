@@ -1,5 +1,6 @@
 from pathlib import Path
 from ollama import Client
+from log_processor import preprocess_log
 
 MODEL = "qwen3:8b"
 
@@ -53,7 +54,15 @@ def analyze_log(log_text: str) -> str:
 def main():
     log_text = read_log("sample.log")
     print("Analyzing incident...\n")
-    analysis = analyze_log(log_text)
+
+    processed_log = preprocess_log(log_text, 1, 3)
+
+    print("Preprocessed log:")
+    print(processed_log)
+
+    analysis = analyze_log(processed_log)
+
+    print("\nAnalysis:")
     print(analysis)
 
 if __name__ == "__main__":
