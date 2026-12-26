@@ -1,0 +1,17 @@
+[INFO] Starting deployment pipeline
+[INFO] Checking out repository
+[INFO] Checkout completed successfully
+[INFO] Building Docker image
+[INFO] Build completed successfully
+[INFO] Deploying application to Kubernetes
+[INFO] Executing kubectl apply -f deployment.yaml
+[INFO] Waiting for deployment "worker" to become ready
+[ERROR] pods "worker-8f7cc59d45-q7t2z" is forbidden:
+exceeded quota: compute-resources
+requested: cpu=2, memory=4Gi
+used: cpu=3.5, memory=7Gi
+hard: cpu=4, memory=8Gi
+[ERROR] Pod "worker-8f7cc59d45-q7t2z" remains Pending
+[ERROR] Deployment failed
+[INFO] Pipeline finished
+Finished: FAILURE

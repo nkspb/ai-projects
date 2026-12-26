@@ -1,0 +1,15 @@
+[INFO] Starting deployment pipeline
+[INFO] Checking out repository
+[INFO] Checkout completed successfully
+[INFO] Building Docker image
+[INFO] Build completed successfully
+[INFO] Deploying application to Kubernetes
+[INFO] Executing kubectl apply -f deployment.yaml
+[INFO] Waiting for deployment "web-app" to become ready
+[ERROR] deployment.apps/web-app exceeded its progress deadline
+[ERROR] pod "web-app-7b6d84c9fd-k2m9x" is in CrashLoopBackOff
+[ERROR] FATAL: password authentication failed for user "web_app" (PostgreSQL)
+[ERROR] Database connection refused at db.production.svc:5432
+[ERROR] Deployment failed
+[INFO] Pipeline finished
+Finished: FAILURE

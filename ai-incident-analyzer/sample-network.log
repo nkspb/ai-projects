@@ -1,0 +1,15 @@
+[INFO] Starting deployment pipeline
+[INFO] Checking out repository
+[INFO] Checkout completed successfully
+[INFO] Building Docker image
+[INFO] Build completed successfully
+[INFO] Deploying application to Kubernetes
+[INFO] Executing kubectl apply -f deployment.yaml
+[INFO] Waiting for service "api-gateway" endpoints
+[ERROR] endpointslice.discovery.k8s.io "api-gateway" has no ready addresses
+[ERROR] Pod "api-gateway-65c8b9d7cc-v4n8p" is unhealthy
+[ERROR] Readiness probe failed: dial tcp 10.244.3.18:8080: i/o timeout
+[ERROR] HTTP 502 Bad Gateway: upstream service unavailable
+[ERROR] Deployment failed
+[INFO] Pipeline finished
+Finished: FAILURE
