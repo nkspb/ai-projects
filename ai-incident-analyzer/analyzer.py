@@ -1,6 +1,7 @@
 from pathlib import Path
 from ollama import Client
 from log_processor import preprocess_log, limit_log
+from models import IncidentReport
 
 import json
 
@@ -30,7 +31,7 @@ def read_log(file_path: str) -> str:
     # and read its contents
     return Path(file_path).read_text(encoding="utf-8")
 
-def analyze_log(log_text: str) -> str:
+def analyze_log(log_text: str) -> IncidentReport:
     messages = [
         {
             "role": "system",
@@ -45,7 +46,7 @@ def analyze_log(log_text: str) -> str:
     response = client.chat(
         model=MODEL,
         messages=messages,
-        format="json",
+        format=IncidentReport.model_json_schema(),
         stream=False,
         options={"temperature": 0.2, 
                  "num_ctx": 4096
@@ -55,12 +56,16 @@ def analyze_log(log_text: str) -> str:
     print("Input tokens:", response.prompt_eval_count)
     print("Generated tokens:", response.eval_count)
 
-    result = json.loads(response.message.content)
+    # result = json.loads(response.message.content)
 
-    if not isinstance(result, dict):
-        raise ValueError("Expected a JSON object")
+    # if not isinstance(result, dict):
+    #     raise ValueError("Expected a JSON object")
 
-    return result
+    # return result
+
+    return IncidentReport.model_validate_json(
+        response.message.content
+    )
 
 def main():
     log_text = read_log("sample-network.log")
@@ -75,13 +80,11 @@ def main():
     
     analysis = analyze_log(limited_log)
 
-    print("\nAnalysis as a json:")
-    print(json.dumps(analysis, indent=4))
+    print(analysis.model_dump_json(indent=4))
 
-    print("\nDebug output:")
-    print(analysis["summary"])
+    print(analysis.summary)
 
-    for step in analysis["next_steps"]:
+    for step in analysis.next_steps:
         print(f"- {step}")
 
 if __name__ == "__main__":
